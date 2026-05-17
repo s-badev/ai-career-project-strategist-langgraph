@@ -431,6 +431,9 @@ The notebook expects:
 ```text
 OPENAI_API_KEY
 ```
+```text
+LANGSMITH_API_KEY
+```
 ---
 
 ## 🎯 Project Purpose

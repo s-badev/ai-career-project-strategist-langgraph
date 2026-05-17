@@ -367,32 +367,6 @@ This helps inspect how the multi-agent workflow behaves internally.
 
 ---
 
-## 📸 LangSmith Screenshots
-
-The repository may include optional LangSmith screenshots:
-
-```text
-LangSmith_Screenshots/
-```
-
-Recommended files:
-
-```text
-01_langsmith_project_runs.jpg
-02_langsmith_thread_view.jpg
-03_langsmith_trace_steps.jpg
-```
-
-These screenshots demonstrate:
-
-1. project runs and traces;
-2. thread-based execution;
-3. internal agent/tool execution steps.
-
-They are useful when the evaluator does not configure their own LangSmith API key.
-
----
-
 ## 📁 Repository Contents
 
 ```text
@@ -456,7 +430,7 @@ The notebook expects:
 
 ```text
 OPENAI_API_KEY
-
+```
 ---
 
 ## 🎯 Project Purpose

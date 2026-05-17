@@ -1,4 +1,4 @@
-# 🧠 AI Career Project Strategist v2 — Multi-Agent LangGraph Workflow
+# 🧠 AI Career Project Strategist — Multi-Agent LangGraph Workflow
 
 <p align="left">
   <a href="https://colab.research.google.com/github/s-badev/ai-career-project-strategist-langgraph/blob/main/AI_Career_Project_Strategist_LangGraph_v2.ipynb">
@@ -19,7 +19,7 @@
 
 A Google Colab-based **multi-agent LangGraph workflow** designed to help users choose, evaluate, improve, and finalize an AI portfolio project based on career goals, current skills, available time, target role, and assignment requirements.
 
-This is the corrected **v2 version** of the project. It improves the original implementation by using tool-bound LLM calls, separate LLM instances, reusable prompt templates, independent test threads, and a cleaner `execute_workflow(user_request)` entry point.
+The workflow uses tool-bound LLM calls, separate LLM instances, reusable prompt templates, independent test threads, Human-in-the-Loop review, and a clean `execute_workflow(user_request)` entry point.
 
 ---
 
@@ -57,8 +57,6 @@ Instead of producing a single chatbot response, the system runs a structured age
 5. pauses for human approval or revision feedback;
 6. resumes execution;
 7. generates the final project recommendation.
-
----
 
 ---
 
@@ -212,9 +210,9 @@ This allows the agents to request tool calls through the LLM tool-calling mechan
 
 ## 🔗 Tool Calling Design
 
-In the first version, tools were called directly inside agent node functions.
+The project uses tool-bound LLM agents instead of treating tools as simple standalone helper functions.
 
-In the corrected v2 version, tools are bound to the relevant LLM agents:
+Each relevant agent is connected to its own tool through LangChain's `bind_tools` mechanism:
 
 ```python
 career_tool_llm = career_base_llm.bind_tools([skill_match_tool])
@@ -230,7 +228,6 @@ run_tool_calls(...)
 
 This improves the architecture by making tool usage part of the agent workflow instead of a simple direct Python function call.
 
----
 
 ---
 
@@ -315,7 +312,6 @@ run_test_case(user_request, human_feedback, thread_id)
 
 This keeps the main function aligned with the assignment requirement while still allowing test cases to simulate Human-in-the-Loop approval and revision flows.
 
----
 
 ---
 
@@ -352,7 +348,7 @@ The notebook optionally supports **LangSmith tracing**.
 When `LANGSMITH_API_KEY` is available in Google Colab Secrets, workflow traces are sent to the LangSmith project:
 
 ```text
-AI Career Project Strategist v2
+AI Career Project Strategist
 ```
 
 LangSmith can show:
@@ -382,9 +378,9 @@ LangSmith_Screenshots/
 Recommended files:
 
 ```text
-01_langsmith_project_runs_v2.jpg
-02_langsmith_thread_view_v2.jpg
-03_langsmith_trace_steps_v2.jpg
+01_langsmith_project_runs.jpg
+02_langsmith_thread_view.jpg
+03_langsmith_trace_steps.jpg
 ```
 
 These screenshots demonstrate:
@@ -401,12 +397,12 @@ They are useful when the evaluator does not configure their own LangSmith API ke
 
 ```text
 ai-career-project-strategist-langgraph/
-├── AI_Career_Project_Strategist_LangGraph_v2.ipynb
+├── AI_Career_Project_Strategist_LangGraph.ipynb
 ├── README.md
 └── LangSmith_Screenshots/
-    ├── 01_langsmith_project_runs_v2.jpg
-    ├── 02_langsmith_thread_view_v2.jpg
-    └── 03_langsmith_trace_steps_v2.jpg
+    ├── 01_langsmith_project_runs.jpg
+    ├── 02_langsmith_thread_view.jpg
+    └── 03_langsmith_trace_steps.jpg
 ```
 
 ---
@@ -450,8 +446,6 @@ The notebook installs the required dependencies at the top:
 
 ---
 
----
-
 ## 🔐 Security
 
 API keys are loaded from **Google Colab Secrets**.
@@ -462,8 +456,6 @@ The notebook expects:
 
 ```text
 OPENAI_API_KEY
-
----
 
 ---
 

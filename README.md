@@ -1,4 +1,4 @@
-# 🧠 AI Career Project Strategist — Multi-Agent LangGraph Workflow
+# 🧠 AI Career Project Strategist v2 — Multi-Agent LangGraph Workflow
 
 <p align="left">
   <a href="https://colab.research.google.com/github/s-badev/ai-career-project-strategist-langgraph/blob/main/AI_Career_Project_Strategist_LangGraph_v2.ipynb">
@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/OpenAI-ChatOpenAI-black?logo=openai" />
   <img src="https://img.shields.io/badge/LangSmith-Observability-blue" />
   <img src="https://img.shields.io/badge/Human--in--the--Loop-Enabled-success" />
-  <img src="https://img.shields.io/badge/Status-Corrected%20v2-success" />
+  <img src="https://img.shields.io/badge/Version-v2-success" />
 </p>
 
 A Google Colab-based **multi-agent LangGraph workflow** designed to help users choose, evaluate, improve, and finalize an AI portfolio project based on career goals, current skills, available time, target role, and assignment requirements.
@@ -111,8 +111,6 @@ This confirms that the project is not a single chatbot response, but a structure
 | HITL | `interrupt()` + `Command(resume=...)` |
 | Observability | LangSmith |
 | Project Type | Multi-agent AI workflow |
-
----
 
 ---
 
@@ -226,8 +224,7 @@ Tool calls are then executed through a helper function:
 run_tool_calls(...)
 ```
 
-This improves the architecture by making tool usage part of the agent workflow instead of a simple direct Python function call.
-
+This design keeps tool usage integrated into the agent workflow and makes the execution easier to inspect through LangSmith tracing.
 
 ---
 
@@ -312,7 +309,6 @@ run_test_case(user_request, human_feedback, thread_id)
 
 This keeps the main function aligned with the assignment requirement while still allowing test cases to simulate Human-in-the-Loop approval and revision flows.
 
-
 ---
 
 ## 🧪 Test Cases
@@ -348,7 +344,7 @@ The notebook optionally supports **LangSmith tracing**.
 When `LANGSMITH_API_KEY` is available in Google Colab Secrets, workflow traces are sent to the LangSmith project:
 
 ```text
-AI Career Project Strategist
+AI Career Project Strategist v2
 ```
 
 LangSmith can show:
@@ -371,12 +367,12 @@ This helps inspect how the multi-agent workflow behaves internally.
 
 ```text
 ai-career-project-strategist-langgraph/
-├── AI_Career_Project_Strategist_LangGraph.ipynb
+├── AI_Career_Project_Strategist_LangGraph_v2.ipynb
 ├── README.md
 └── LangSmith_Screenshots/
-    ├── 01_langsmith_project_runs.jpg
-    ├── 02_langsmith_thread_view.jpg
-    └── 03_langsmith_trace_steps.jpg
+    ├── 01_langsmith_project_runs_v2.jpg
+    ├── 02_langsmith_thread_view_v2.jpg
+    └── 03_langsmith_trace_steps_v2.jpg
 ```
 
 ---
@@ -426,14 +422,18 @@ API keys are loaded from **Google Colab Secrets**.
 
 No API keys or private credentials are committed to this repository.
 
-The notebook expects:
+Required secret:
 
 ```text
 OPENAI_API_KEY
 ```
+
+Optional secret for LangSmith tracing:
+
 ```text
 LANGSMITH_API_KEY
 ```
+
 ---
 
 ## 🎯 Project Purpose
@@ -462,3 +462,8 @@ It demonstrates practical understanding of:
 - Add more project domains beyond AI career strategy.
 - Deploy the workflow as a small web app.
 
+---
+
+## 📌 Status
+
+**Portfolio-ready LangGraph multi-agent workflow.**

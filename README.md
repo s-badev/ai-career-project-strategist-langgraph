@@ -1,4 +1,4 @@
-# 🧠 AI Career Project Strategist v2 — Multi-Agent LangGraph Workflow
+# 🧠 AI Career Project Strategist — Multi-Agent LangGraph Workflow
 
 <p align="left">
   <a href="https://colab.research.google.com/github/s-badev/ai-career-project-strategist-langgraph/blob/main/AI_Career_Project_Strategist_LangGraph_v2.ipynb">

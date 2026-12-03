@@ -67,10 +67,8 @@ flowchart TD
     A[User Request / Career Goal] --> B[Career Analyst Agent]
     B --> C[Project Architect Agent]
     C --> D[Reviewer Agent]
-    D --> E[Human-in-the-Loop Review]
-    E --> F{Human Feedback}
-    F -- Revision requested --> C
-    F -- Approved --> G[Final Response Agent]
+    D --> E[Human Review]
+    E -->|Resume with human feedback| G[Final Response Agent]
     G --> H[Final Project Recommendation]
 ```
 
@@ -318,7 +316,7 @@ The notebook includes five independent test cases.
 | Test Case | Purpose |
 |---|---|
 | Test Case 1 — Approval Flow | Demonstrates the complete workflow with human approval. |
-| Test Case 2 — Revision Feedback Flow | Demonstrates Human-in-the-Loop revision feedback. |
+| Test Case 2 — Revision Feedback Flow | Demonstrates Human-in-the-Loop revision feedback. This is a saved notebook run with simulated human feedback. |
 | Test Case 3 — Skill Gap Analysis Flow | Demonstrates handling of skill-related user input. |
 | Test Case 4 — Portfolio Alignment Flow | Connects the project recommendation to job application value. |
 | Test Case 5 — Assignment Compliance Flow | Checks alignment with final assignment requirements. |
